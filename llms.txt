@@ -1,0 +1,13 @@
+# Keelhold
+
+> Keelhold prepares AI companies for their customers' security reviews: a fixed-price readiness report ($4,000, about a week) showing what the company's AI can reach, who approved it, and what it did, with the gaps and what closes each one. Founder: Sai Vignesh. Contact: keelhold.partners@gmail.com.
+
+## Pages
+
+- [Home](https://keelhold.github.io/)
+- [Help](https://keelhold.github.io/help.html)
+- [SOC 2 and AI: the proposed 2027 changes](https://keelhold.github.io/soc2-ai.html)
+- [AIUC-1: the certification standard for AI agents](https://keelhold.github.io/aiuc-1.html)
+- [EU AI Act: the new date for high-risk AI](https://keelhold.github.io/eu-ai-act-high-risk.html)
+- [The cost of a stalled security review](https://keelhold.github.io/cost-of-a-stalled-security-review.html)
+- [The questions customers ask about your AI](https://keelhold.github.io/ai-security-review-questions.html)

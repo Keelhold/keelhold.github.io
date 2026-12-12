@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of a stalled security review — Keelhold</title>
+<meta name="description" content="Work out what slow or failed customer security reviews cost your company each year, with sourced breach-cost figures.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="fonts/fonts.css?v=202612121700">
+<link rel="stylesheet" href="site.css?v=202612121700">
+<link rel="canonical" href="https://keelhold.github.io/cost-of-a-stalled-security-review.html">
+</head>
+<body>
+<div class="services" role="region" aria-label="Services">
+  <span class="eyebrow">Services</span>
+  <a href="index.html#price">Readiness report · $4,000</a>
+  <a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Talk to the founder · free, 20 min</a>
+  <a href="index.html#cost">What a stalled review costs you</a>
+</div>
+<header class="bar">
+  <a class="mark" href="index.html">Keelhold</a>
+  <nav aria-label="Main"><a href="index.html#problem">Why now</a><a href="index.html#cost">Cost</a><a href="index.html#offer">What you get</a><a href="index.html#how">How it works</a><a href="index.html#price">Price</a><a href="index.html#faq">Questions</a><a href="help.html">Help</a></nav>
+  <a class="btn small" href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Guide · Cost</p>
+    <h1>What a stalled security review costs you</h1>
+    <p class="lead">Every week a customer's review runs is a week the deal does not close. Put in your own numbers.</p>
+  </section>
+
+  <section id="cost" class="flat">
+        <div class="facts">
+      <div><span class="big" data-fact>$4.44M</span><p>Global average cost of a data breach.</p></div>
+      <div><span class="big" data-fact>+$670K</span><p>Higher average breach cost where staff widely used AI tools nobody approved ("shadow AI").</p></div>
+      <div><span class="big">97%</span><p>Of organisations that reported a breach of their AI models or applications lacked proper AI access controls.</p></div>
+    </div>
+    <p class="source">Source: <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM, Cost of a Data Breach Report 2025</a>.</p>
+
+    <div class="calc" aria-labelledby="calc-h">
+      <h3 id="calc-h">Your cost of a stalled review</h3>
+      <p class="muted">The numbers below are an example. Replace them with yours; nothing leaves your browser.</p>
+      <div class="inputs">
+        <label>Average deal size, $ per year<input type="number" id="c-deal" value="120000" min="0" step="1000"></label>
+        <label>Deals that go through a security review, per year<input type="number" id="c-deals" value="6" min="0"></label>
+        <label>Weeks each review delays the deal<input type="number" id="c-weeks" value="8" min="0"></label>
+        <label>Deals lost in review, %<input type="number" id="c-lost" value="15" min="0" max="100"></label>
+      </div>
+      <div class="outputs" aria-live="polite">
+        <div><span class="big" id="c-delay">—</span><p>revenue pushed back each year by review delays</p></div>
+        <div><span class="big" id="c-loss">—</span><p>revenue lost in reviews each year</p></div>
+      </div>
+      <p class="muted">A readiness report costs $4,000 once. We do not promise a result: we prepare the answer reviewers ask for.</p>
+    </div>
+  </section>
+  <section class="split sources">
+    <h2>Sources</h2>
+    <ul><li><a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM: Cost of a Data Breach Report 2025</a></li></ul>
+  </section>
+  <section class="close">
+    <h2>Facing a review like this?</h2>
+    <a class="btn" href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes with the founder</a>
+  </section>
+</main>
+
+<button class="guide-open" aria-controls="guide" aria-expanded="false">Ask Keelhold</button>
+<section id="guide" class="guide" role="dialog" aria-label="Keelhold guide" hidden>
+  <header><span><b>Keelhold guide</b><small>Instant answers from this page. Sai reads every email himself.</small></span><button class="guide-x" aria-label="Close">×</button></header>
+  <div class="log" aria-live="polite"></div>
+  <div class="chips"></div>
+  <form class="ask"><label class="sr" for="q">Your question</label><input id="q" autocomplete="off" placeholder="Ask anything about your review"><button>Send</button></form>
+  <p class="note">Answers come from this page, not from AI. Anything else goes straight to Sai, the founder.</p>
+</section>
+
+<nav class="guides" aria-label="Guides"><a href="soc2-ai.html">SOC 2 and AI: the proposed 2027 changes</a><a href="aiuc-1.html">AIUC-1: the certification standard for AI agents</a><a href="eu-ai-act-high-risk.html">EU AI Act: the new date for high-risk AI</a><a href="cost-of-a-stalled-security-review.html">The cost of a stalled security review</a><a href="ai-security-review-questions.html">The questions customers ask about your AI</a></nav>
+<footer><span>Keelhold</span><span>keelhold.partners@gmail.com</span><span>© 2026</span></footer>
+
+<script src="app.js?v=202612121700" defer></script>
+</body>
+</html>
