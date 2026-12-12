@@ -1,40 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keelhold — The Review</title><meta name="description" content="Readiness reports for companies that sell AI to banks, insurers and health providers.">
-<!-- Keelhold film poster: outcome for the buyer only, nothing about how the product works. The scene is light and haze made in CSS (no drawing). -->
-<style>
-*{margin:0;box-sizing:border-box}
-body{background:#000;display:flex;justify-content:center}
-.p{position:relative;width:100%;max-width:430px;height:100vh;min-height:780px;overflow:hidden;background:#030304;color:#fff;font-family:"Bahnschrift","Arial Narrow","Helvetica Neue",Arial,sans-serif}
-.haze{position:absolute;inset:0;background:
- radial-gradient(ellipse 55% 42% at 50% 46%,rgba(232,255,58,.20),transparent 70%),
- radial-gradient(ellipse 120% 30% at 50% 80%,rgba(232,255,58,.10),transparent 70%),
- linear-gradient(#030304 0%,#07080A 55%,#020203 100%)}
-.slit{position:absolute;left:50%;top:19%;width:3px;height:39%;transform:translateX(-50%);background:linear-gradient(transparent,#FBFFE0 12%,#FFFFFF 50%,#FBFFE0 88%,transparent);
- box-shadow:0 0 6px 2px #F4FFB0,0 0 38px 10px rgba(232,255,58,.55),0 0 120px 46px rgba(232,255,58,.22)}
-.floor{position:absolute;left:50%;top:72%;width:74%;height:22%;transform:translateX(-50%);background:linear-gradient(rgba(244,255,176,.50),transparent 75%);clip-path:polygon(49.2% 0,50.8% 0,78% 100%,22% 100%);filter:blur(7px)}
-.wall{position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,#000,transparent)}.wall.r{right:0;transform:scaleX(-1)}
-.grain{position:absolute;inset:0;opacity:.20;mix-blend-mode:overlay}
-.fade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,#020203 62%)}
-.top{position:absolute;top:34px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:6px;color:#AEB5BB}
-.tag{position:absolute;top:74px;left:34px;right:34px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;line-height:1.4;color:#E3E6E9}
-.title{position:absolute;left:0;right:0;bottom:214px;text-align:center}
-.title small{display:block;font-size:20px;letter-spacing:15px;margin:0 0 4px 15px;font-weight:300;color:#E3E6E9}
-.title b{display:block;font-family:"Bahnschrift Condensed","Bahnschrift","Arial Narrow",Impact,sans-serif;font-stretch:condensed;font-weight:700;font-size:118px;line-height:.86;letter-spacing:3px;transform:scaleY(1.22);
- background:linear-gradient(#FFFFFF 30%,#E8FF3A 135%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.line{position:absolute;left:34px;right:34px;bottom:160px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:19px;color:#fff}
-.bill{position:absolute;left:30px;right:30px;bottom:62px;text-align:center;font-family:"Bahnschrift Condensed","Arial Narrow",sans-serif;font-stretch:condensed;font-size:13px;line-height:1.5;letter-spacing:2.2px;color:#8B949B;text-transform:uppercase}
-.bill em{font-style:normal;color:#E3E6E9}
-.cta{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:12px;letter-spacing:4px}.cta a{color:#E8FF3A;text-decoration:none;margin:0 10px}.cta a:hover{text-decoration:underline}.by{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;letter-spacing:3px;color:#6F787F}
-</style></head><body>
-<div class="p">
-  <div class="haze"></div><div class="slit"></div><div class="wall"></div><div class="wall r"></div>
-  <svg class="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
-  <div class="fade"></div>
-  <div class="top">KEELHOLD PRESENTS</div>
-  <div class="tag">Your biggest customer has questions about your AI.</div>
-  <div class="title"><small>THE</small><b>REVIEW</b></div>
-  <div class="line">Walk in with the answers.</div>
-  <div class="bill">A <em>readiness report</em> for companies that sell AI to <em>banks, insurers</em> and <em>health providers</em> &nbsp;·&nbsp; ready in <em>about a week</em> &nbsp;·&nbsp; <em>$4,000</em> &nbsp;·&nbsp; you keep everything</div>
-  <div class="by">SAI VIGNESH &middot; FOUNDER</div>
-  <div class="cta"><a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">SEE A SAMPLE</a><a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">BOOK 20 MINUTES</a></div>
-</div></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keelhold — The Review</title>
+<meta name="description" content="Readiness reports for companies that sell AI to banks, insurers and health providers.">
+<link rel="stylesheet" href="keel.css">
+</head>
+<body>
+<svg class="k-grain" aria-hidden="true" width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+
+<main>
+  <section id="s0" class="k-scene" aria-labelledby="t">
+    <p class="k-kicker">Keelhold presents</p>
+    <p class="k-tag">Your biggest customer has questions about your AI.</p>
+    <div class="k-beam" aria-hidden="true"></div>
+    <h1 class="k-title" id="t"><small>The</small><b>Review</b></h1>
+    <p class="k-tag">Walk in with the answers.</p>
+  </section>
+
+  <section id="s1" class="k-scene">
+    <p class="k-kicker">Scene one</p>
+    <h2 class="k-tag">Banks, insurers and hospitals now ask every AI vendor the same thing: what can your AI touch, and can you prove it?</h2>
+    <div class="k-beam" data-size="divider" aria-hidden="true"></div>
+    <p class="k-tag">Most vendors answer with a slide. Reviewers want proof.</p>
+  </section>
+
+  <section id="s2" class="k-scene">
+    <p class="k-kicker">Scene two</p>
+    <h2 class="k-tag">We prepare the answer before the review starts: a readiness report and evidence your customer's reviewer can check on their own.</h2>
+    <div class="k-credits">
+      <dl>
+        <div><dt>Ready in</dt><dd>About a week</dd></div>
+        <div><dt>Price</dt><dd>$4,000</dd></div>
+        <div><dt>You keep</dt><dd>Everything</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="s3" class="k-scene">
+    <p class="k-kicker">Final scene</p>
+    <div class="k-beam" data-size="divider" aria-hidden="true"></div>
+    <nav class="k-cue" aria-label="Next step">
+      <a data-primary href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>
+      <a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">See a sample</a>
+    </nav>
+    <p class="k-slate">Sai Vignesh · Founder · Keelhold</p>
+  </section>
+</main>
+</body>
+</html>
