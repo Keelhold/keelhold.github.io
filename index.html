@@ -10,9 +10,15 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div class="services" role="region" aria-label="Services">
+  <span class="eyebrow">Services</span>
+  <a href="#price">Readiness report · $4,000</a>
+  <a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Talk to the founder · free, 20 min</a>
+  <a href="#cost">What a stalled review costs you</a>
+</div>
 <header class="bar">
   <a class="mark" href="#top">Keelhold</a>
-  <nav aria-label="Main"><a href="#problem">Why now</a><a href="#offer">What you get</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#faq">Questions</a></nav>
+  <nav aria-label="Main"><a href="#problem">Why now</a><a href="#cost">Cost</a><a href="#offer">What you get</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#faq">Questions</a></nav>
   <a class="btn small" href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>
 </header>
 
@@ -42,6 +48,33 @@
       <p>A bank's security team does not ask whether your model is good. It asks what your AI systems can reach, who approved that access, and how you would know if something went wrong.</p>
       <p>Most AI vendors answer with a slide deck and a questionnaire. Reviewers have learned to send those back with more questions. Every round adds weeks, and some deals never come back.</p>
       <p>Keelhold gives you an answer the reviewer can check without taking your word for it.</p>
+    </div>
+  </section>
+
+  <section id="cost">
+    <p class="eyebrow">The real-world losses</p>
+    <h2>What weak AI controls cost.</h2>
+    <div class="facts">
+      <div><span class="big">$4.44M</span><p>Average cost of a data breach worldwide in 2025.</p></div>
+      <div><span class="big">+$670K</span><p>Added to a breach where staff used AI tools nobody approved ("shadow AI").</p></div>
+      <div><span class="big">97%</span><p>Of organisations with an AI-related breach had no proper access controls on their AI.</p></div>
+    </div>
+    <p class="source">Source: <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM, Cost of a Data Breach Report 2025</a>. Your buyers read the same report, which is why their reviews got harder.</p>
+
+    <div class="calc" aria-labelledby="calc-h">
+      <h3 id="calc-h">Your cost of a stalled review</h3>
+      <p class="muted">Your numbers, your browser. Nothing is sent anywhere.</p>
+      <div class="inputs">
+        <label>Average deal size, $ per year<input type="number" id="c-deal" value="120000" min="0" step="1000"></label>
+        <label>Deals that go through a security review, per year<input type="number" id="c-deals" value="6" min="0"></label>
+        <label>Weeks each review delays the deal<input type="number" id="c-weeks" value="8" min="0"></label>
+        <label>Deals lost in review, %<input type="number" id="c-lost" value="15" min="0" max="100"></label>
+      </div>
+      <div class="outputs" aria-live="polite">
+        <div><span class="big" id="c-delay">—</span><p>revenue pushed back each year by review delays</p></div>
+        <div><span class="big" id="c-loss">—</span><p>revenue lost in reviews each year</p></div>
+      </div>
+      <p class="muted">A readiness report costs $4,000 once. We do not promise a result: we prepare the answer reviewers ask for.</p>
     </div>
   </section>
 
@@ -97,14 +130,17 @@
   </section>
 </main>
 
+<button class="guide-open" aria-controls="guide" aria-expanded="false">Ask Keelhold</button>
+<section id="guide" class="guide" role="dialog" aria-label="Keelhold guide" hidden>
+  <header><b>Keelhold guide</b><button class="guide-x" aria-label="Close">×</button></header>
+  <div class="log" aria-live="polite"></div>
+  <div class="chips"></div>
+  <form class="ask"><label class="sr" for="q">Your question</label><input id="q" autocomplete="off" placeholder="Ask anything about your review"><button>Send</button></form>
+  <p class="note">Answers come from this page. Anything else goes straight to Sai, the founder.</p>
+</section>
+
 <footer><span>Keelhold</span><span>keelhold.partners@gmail.com</span><span>© 2026</span></footer>
 
-<script>
-// days left to each real deadline, counted in the visitor's own time zone
-document.querySelectorAll('[data-until]').forEach(el => {
-  const d = Math.ceil((new Date(el.dataset.until + 'T00:00:00') - new Date()) / 864e5);
-  el.textContent = d > 0 ? d : '0';
-});
-</script>
+<script src="app.js" defer></script>
 </body>
 </html>
