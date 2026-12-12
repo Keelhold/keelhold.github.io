@@ -8,15 +8,24 @@ document.querySelectorAll('[data-until]').forEach(el => {
 
 // cost of a stalled review: delay = revenue pushed back; loss = revenue that never arrives
 const $ = id => document.getElementById(id);
+// what this visit has shown interest in: kept in memory only, gone when the tab closes, never sent anywhere
+const visit = { seen: new Set(), touched: false, atRisk: 0, nudged: false };
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 function calc() {
   const deal = +$('c-deal').value || 0, deals = +$('c-deals').value || 0;
   const weeks = +$('c-weeks').value || 0, lost = Math.min(100, +$('c-lost').value || 0) / 100;
   $('c-delay').textContent = usd(deal * deals * (1 - lost) * Math.min(weeks, 52) / 52);
   $('c-loss').textContent = usd(deal * deals * lost);
+  visit.atRisk = deal * deals * (1 - lost) * Math.min(weeks, 52) / 52 + deal * deals * lost;
+  const per = $('per-dollar');
+  if (per) per.innerHTML = visit.atRisk > 0
+    ? `Against ${visit.touched ? 'your' : 'the example'} numbers, each $1 of the report sits against <b>$${Math.round(visit.atRisk / 4000).toLocaleString('en-US')}</b> of revenue at risk a year.`
+    : '';
 }
 if ($('c-deal')) {  // the calculator is on the home page only
-  document.querySelectorAll('.inputs input').forEach(i => i.addEventListener('input', calc));
+  document.querySelectorAll('.inputs input').forEach(i => i.addEventListener('input', () => {
+    visit.touched = true; calc(); clearTimeout(visit.t); visit.t = setTimeout(() => nudge('calc'), 4000);
+  }));
   calc();
 }
 
@@ -47,7 +56,22 @@ TOPICS.forEach((t, i) => {  // four questions first; the rest behind "More quest
 const more = document.createElement('button'); more.className = 'more'; more.textContent = 'More questions';
 more.onclick = () => { chips.querySelectorAll('[hidden]').forEach(b => b.hidden = false); more.remove(); }; chips.append(more);
 box.querySelector('.ask').addEventListener('submit', e => { e.preventDefault(); const i = $('q'); if (!i.value.trim()) return; say(i.value, 'me'); answer(i.value); i.value = ''; });
-function toggle(show) { box.hidden = !show; open.hidden = show; open.setAttribute('aria-expanded', show); if (show) { if (!log.children.length) say('Hi, I am the Keelhold guide. Ask about your review, or pick a question below.'); $('q').focus(); } else open.focus(); }
+// seller moves: one gentle nudge per visit, chosen from what the visitor actually did. No pressure, no fake urgency.
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && visit.seen.add(e.target.id)), { threshold: .3 });
+document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));
+function nudge(why) {
+  const n = document.querySelector('.nudge');
+  if (!n || visit.nudged || !box.hidden) return;
+  const text = why === 'calc' && visit.atRisk > 0
+    ? `Your numbers put ${usd(visit.atRisk)} a year at risk in reviews. Want 20 minutes with Sai about your next one?`
+    : visit.seen.has('price') ? 'Questions about your own review before you decide? Ask here.'
+    : 'Facing a security review? Tell us which one and we will point you to what matters.';
+  visit.nudged = true; n.textContent = text; n.hidden = false;
+  n.onclick = () => { n.hidden = true; toggle(true); say(text); };
+}
+setTimeout(() => (visit.seen.has('price') || visit.seen.has('cost')) && nudge('time'), 40000);
+function toggle(show) { box.hidden = !show; open.hidden = show; open.setAttribute('aria-expanded', show); if (show) { const n = document.querySelector('.nudge'); if (n) n.hidden = true; visit.nudged = true;
+    if (!log.children.length) say(visit.touched && visit.atRisk > 0 ? `Hi. Your numbers put ${usd(visit.atRisk)} a year at risk in reviews. Ask how the report answers that, or pick a question below.` : 'Hi, I am the Keelhold guide. Ask about your review, or pick a question below.'); $('q').focus(); } else open.focus(); }
 open.onclick = () => toggle(true);
 box.querySelector('.guide-x').onclick = () => toggle(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) toggle(false); });
