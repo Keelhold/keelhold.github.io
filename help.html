@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help — Keelhold</title>
+<meta name="description" content="How to start with Keelhold, what to have ready, and how to get help.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="services" role="region" aria-label="Services">
+  <span class="eyebrow">Services</span>
+  <a href="index.html#price">Readiness report · $4,000</a>
+  <a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Talk to the founder · free, 20 min</a>
+  <a href="index.html#cost">What a stalled review costs you</a>
+</div>
+<header class="bar">
+  <a class="mark" href="index.html">Keelhold</a>
+  <nav aria-label="Main"><a href="index.html#problem">Why now</a><a href="index.html#cost">Cost</a><a href="index.html#offer">What you get</a><a href="index.html#how">How it works</a><a href="index.html#price">Price</a><a href="index.html#faq">Questions</a><a href="help.html" aria-current="page">Help</a></nav>
+  <a class="btn small" href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Help</p>
+    <h1>Working with Keelhold</h1>
+    <p class="lead">How to start, what to have ready, and how to reach us at any point.</p>
+  </section>
+
+  <section class="split" id="start">
+    <h2>Getting started</h2>
+    <ol class="steps">
+      <li><b>Book 20 minutes.</b> <a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Email us</a> with two times that suit you. The call is free.</li>
+      <li><b>Tell us about the review.</b> Which customer, which questionnaire or standard, and the date you need to answer by.</li>
+      <li><b>Agree the scope.</b> You get a short written scope and the fixed price before any work starts.</li>
+      <li><b>Receive your report.</b> In about a week, with a walkthrough of what it says and what to do next.</li>
+    </ol>
+  </section>
+
+  <section class="split" id="ready">
+    <h2>What to have ready</h2>
+    <div class="faq">
+      <details open><summary>The review you are facing</summary><p>The customer's security questionnaire, their AI questions, or the standard they named (for example SOC 2 or an AI assessment). A copy or a screenshot is enough.</p></details>
+      <details><summary>A list of the AI you use</summary><p>The AI products you build and the AI tools your team uses at work. A rough list is fine; finding what is missing is part of the job.</p></details>
+      <details><summary>One person who knows your systems</summary><p>Someone who can answer questions about your setup for an hour or two during the week.</p></details>
+      <details><summary>Your deadline</summary><p>When your customer expects an answer, so we plan the week around it.</p></details>
+    </div>
+  </section>
+
+  <section class="split" id="support">
+    <h2>Getting help</h2>
+    <div class="faq">
+      <details open><summary>A question before you start</summary><p>Use the <b>Ask Keelhold</b> guide at the bottom right of any page, or <a href="mailto:keelhold.partners@gmail.com?subject=Question">email Sai</a>, the founder, who reads every email himself.</p></details>
+      <details><summary>A question during the work</summary><p>Reply on the email thread for your report. Everything about your report stays in one place.</p></details>
+      <details><summary>Your customer's reviewer has a follow-up question</summary><p>Forward it to us. Questions about the report are part of the work.</p></details>
+      <details><summary>Something is wrong or unclear in the report</summary><p>Tell us what and where. We correct it and send you the updated version.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <h2>Still have a question?</h2>
+    <a class="btn" href="mailto:keelhold.partners@gmail.com?subject=Question">Email Sai</a>
+  </section>
+</main>
+
+<button class="guide-open" aria-controls="guide" aria-expanded="false">Ask Keelhold</button>
+<section id="guide" class="guide" role="dialog" aria-label="Keelhold guide" hidden>
+  <header><span><b>Keelhold guide</b><small>Instant answers from this page. Sai reads every email himself.</small></span><button class="guide-x" aria-label="Close">×</button></header>
+  <div class="log" aria-live="polite"></div>
+  <div class="chips"></div>
+  <form class="ask"><label class="sr" for="q">Your question</label><input id="q" autocomplete="off" placeholder="Ask anything about your review"><button>Send</button></form>
+  <p class="note">Answers come from this page, not from AI. Anything else goes straight to Sai, the founder.</p>
+</section>
+
+<footer><span>Keelhold</span><span>keelhold.partners@gmail.com</span><span>© 2026</span></footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

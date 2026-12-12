@@ -15,18 +15,21 @@ function calc() {
   $('c-delay').textContent = usd(deal * deals * (1 - lost) * Math.min(weeks, 52) / 52);
   $('c-loss').textContent = usd(deal * deals * lost);
 }
-document.querySelectorAll('.inputs input').forEach(i => i.addEventListener('input', calc));
-calc();
+if ($('c-deal')) {  // the calculator is on the home page only
+  document.querySelectorAll('.inputs input').forEach(i => i.addEventListener('input', calc));
+  calc();
+}
 
 // the guide: answers from this page by keyword; anything else becomes an email to the founder
 const TOPICS = [
-  { chip: 'What do I get?', keys: /get|deliver|report|include|output/, say: 'A clear picture of your AI and what it can reach, the gaps a reviewer will find, and evidence they can check on their own.', go: '#offer' },
+  { chip: 'What do I get?', keys: /what (do|will|would) (i|we) get|deliver|include|output|what.*report/, say: 'A clear picture of your AI and what it can reach, the gaps a reviewer will find, and evidence they can check on their own.', go: '#offer' },
   { chip: 'How long does it take?', keys: /long|time|week|days|fast|when/, say: 'About a week: a call on day 1, mapping on days 2–5, the report on day 6 and a walkthrough on day 7.', go: '#how' },
-  { chip: 'What does it cost?', keys: /cost|price|\$|pay|budget|expensive/, say: '$4,000, fixed. No subscription, and you keep everything.', go: '#price' },
+  { chip: 'What does it cost?', keys: /cost|price|\$|pay|budget|expensive|how much|fee|charge/, say: '$4,000, fixed. No subscription, and you keep everything.', go: '#price' },
   { chip: 'Is this an audit?', keys: /audit|certif|soc|iso|aiuc/, say: 'No. It is preparation for any auditor or customer review. Keelhold does not audit, so it can help you get ready.', go: '#faq' },
   { chip: 'Do you need access?', keys: /access|production|data|secure|safe|privacy/, say: 'No standing access. We work from read-only views your team provides, and you decide what we see.', go: '#faq' },
   { chip: 'What is a stall costing me?', keys: /loss|lose|lost|stall|delay|roi|worth|save/, say: 'Try the calculator with your own deal size and review delays.', go: '#cost' },
   { chip: 'Which deadlines matter?', keys: /deadline|law|regulat|eu|act|aicpa|2027/, say: 'The AICPA SOC 2 update and the EU AI Act both land in 2027. The counters show the days left.', go: '.clocks' },
+  { chip: 'How do I start?', keys: /start|begin|onboard|prepare|ready|help|support|setup|set up/, say: 'Book a free 20-minute call, tell us about the review, agree a fixed scope, and get your report in about a week.', go: 'help.html' },
   { chip: 'Talk to the founder', keys: /talk|call|human|person|founder|meet|demo|sai/, say: 'Sai answers every email personally. <a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>.' },
 ];
 const box = $('guide'), log = box.querySelector('.log'), open = document.querySelector('.guide-open');
@@ -48,4 +51,4 @@ function toggle(show) { box.hidden = !show; open.hidden = show; open.setAttribut
 open.onclick = () => toggle(true);
 box.querySelector('.guide-x').onclick = () => toggle(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) toggle(false); });
-box.addEventListener('click', e => { if (e.target.matches('a[href^="#"], a[href^="."]')) { const el = document.querySelector(e.target.getAttribute('href')); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); } } });
+box.addEventListener('click', e => { if (e.target.matches('a[href^="#"], a[href^="."]') && !e.target.getAttribute('href').endsWith('.html')) { const el = document.querySelector(e.target.getAttribute('href')); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); } } });
