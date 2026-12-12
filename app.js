@@ -36,7 +36,13 @@ function answer(q) {
   if (t) { say(t.say + (t.go ? ` <a href="${t.go}">Show me</a>` : '')); return; }
   say(`I will pass that to Sai. <a href="mailto:keelhold.partners@gmail.com?subject=${encodeURIComponent('Question from the website')}&body=${encodeURIComponent(q)}">Send it as an email</a>`);
 }
-TOPICS.forEach(t => { const b = document.createElement('button'); b.textContent = t.chip; b.onclick = () => { say(t.chip, 'me'); answer(t.chip); }; box.querySelector('.chips').append(b); });
+const chips = box.querySelector('.chips');
+TOPICS.forEach((t, i) => {  // four questions first; the rest behind "More questions" so the chat stays readable
+  const b = document.createElement('button'); b.textContent = t.chip; b.hidden = i > 3;
+  b.onclick = () => { say(t.chip, 'me'); answer(t.chip); }; chips.append(b);
+});
+const more = document.createElement('button'); more.className = 'more'; more.textContent = 'More questions';
+more.onclick = () => { chips.querySelectorAll('[hidden]').forEach(b => b.hidden = false); more.remove(); }; chips.append(more);
 box.querySelector('.ask').addEventListener('submit', e => { e.preventDefault(); const i = $('q'); if (!i.value.trim()) return; say(i.value, 'me'); answer(i.value); i.value = ''; });
 function toggle(show) { box.hidden = !show; open.hidden = show; open.setAttribute('aria-expanded', show); if (show) { if (!log.children.length) say('Hi, I am the Keelhold guide. Ask about your review, or pick a question below.'); $('q').focus(); } else open.focus(); }
 open.onclick = () => toggle(true);

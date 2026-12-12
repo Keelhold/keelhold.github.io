@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keelhold — Get your AI through your customer's security review</title>
 <meta name="description" content="Keelhold prepares AI companies for the security and AI reviews of banks, insurers and health providers.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -26,7 +27,7 @@
   <section class="hero">
     <p class="eyebrow">For companies that sell AI to banks, insurers and health providers</p>
     <h1>Get your AI through your customer's security review.</h1>
-    <p class="lead">Big buyers now ask every AI vendor what its AI can reach and whether it can prove it. Keelhold prepares that answer before the review starts, so the deal does not stall in procurement.</p>
+    <p class="lead">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. Keelhold prepares that answer before the review starts, so your deal does not wait in procurement.</p>
     <div class="actions">
       <a class="btn" href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>
       <a class="btn ghost" href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read a sample report</a>
@@ -37,7 +38,7 @@
     <div class="clock"><span class="num" data-until="2027-01-15">—</span><span class="unit">days</span>
       <p>until comments close on the AICPA's proposed SOC 2 update, which adds AI to the criteria auditors test.</p></div>
     <div class="clock"><span class="num" data-until="2027-12-02">—</span><span class="unit">days</span>
-      <p>until the EU AI Act's rules for high-risk AI systems apply, after the 2026 delay.</p></div>
+      <p>until the EU AI Act's rules for high-risk AI systems apply, under the delay agreed in 2026.</p></div>
     <div class="clock"><span class="num" data-until="2027-12-31">—</span><span class="unit">days</span>
       <p>until SOC 2 audits can start under the 2027 criteria, if the AICPA finalises them as proposed.</p></div>
   </section>
@@ -46,7 +47,7 @@
     <h2>The review is where AI deals stall.</h2>
     <div class="prose">
       <p>A bank's security team does not ask whether your model is good. It asks what your AI systems can reach, who approved that access, and how you would know if something went wrong.</p>
-      <p>Most AI vendors answer with a slide deck and a questionnaire. Reviewers have learned to send those back with more questions. Every round adds weeks, and some deals never come back.</p>
+      <p>A slide deck and a filled-in questionnaire often lead to another round of questions. Each round adds weeks, and some deals do not come back.</p>
       <p>Keelhold gives you an answer the reviewer can check without taking your word for it.</p>
     </div>
   </section>
@@ -55,15 +56,15 @@
     <p class="eyebrow">The real-world losses</p>
     <h2>What weak AI controls cost.</h2>
     <div class="facts">
-      <div><span class="big">$4.44M</span><p>Average cost of a data breach worldwide in 2025.</p></div>
-      <div><span class="big">+$670K</span><p>Added to a breach where staff used AI tools nobody approved ("shadow AI").</p></div>
-      <div><span class="big">97%</span><p>Of organisations with an AI-related breach had no proper access controls on their AI.</p></div>
+      <div><span class="big">$4.44M</span><p>Global average cost of a data breach.</p></div>
+      <div><span class="big">+$670K</span><p>Higher average breach cost where staff widely used AI tools nobody approved ("shadow AI").</p></div>
+      <div><span class="big">97%</span><p>Of organisations that reported a breach of their AI models or apps lacked proper AI access controls.</p></div>
     </div>
-    <p class="source">Source: <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM, Cost of a Data Breach Report 2025</a>. Your buyers read the same report, which is why their reviews got harder.</p>
+    <p class="source">Source: <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM, Cost of a Data Breach Report 2025</a>.</p>
 
     <div class="calc" aria-labelledby="calc-h">
       <h3 id="calc-h">Your cost of a stalled review</h3>
-      <p class="muted">Your numbers, your browser. Nothing is sent anywhere.</p>
+      <p class="muted">The numbers below are an example. Replace them with yours; nothing leaves your browser.</p>
       <div class="inputs">
         <label>Average deal size, $ per year<input type="number" id="c-deal" value="120000" min="0" step="1000"></label>
         <label>Deals that go through a security review, per year<input type="number" id="c-deals" value="6" min="0"></label>
@@ -132,11 +133,11 @@
 
 <button class="guide-open" aria-controls="guide" aria-expanded="false">Ask Keelhold</button>
 <section id="guide" class="guide" role="dialog" aria-label="Keelhold guide" hidden>
-  <header><b>Keelhold guide</b><button class="guide-x" aria-label="Close">×</button></header>
+  <header><span><b>Keelhold guide</b><small>Instant answers from this page. Sai reads every email himself.</small></span><button class="guide-x" aria-label="Close">×</button></header>
   <div class="log" aria-live="polite"></div>
   <div class="chips"></div>
   <form class="ask"><label class="sr" for="q">Your question</label><input id="q" autocomplete="off" placeholder="Ask anything about your review"><button>Send</button></form>
-  <p class="note">Answers come from this page. Anything else goes straight to Sai, the founder.</p>
+  <p class="note">Answers come from this page, not from AI. Anything else goes straight to Sai, the founder.</p>
 </section>
 
 <footer><span>Keelhold</span><span>keelhold.partners@gmail.com</span><span>© 2026</span></footer>
