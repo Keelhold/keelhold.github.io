@@ -7,75 +7,48 @@
 <meta name="description" content="Work out what slow or failed customer security reviews cost your company each year, with sourced breach-cost figures.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="fonts/fonts.css?v=202612121700">
-<link rel="stylesheet" href="site.css?v=202612121700">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 <link rel="canonical" href="https://keelhold.github.io/cost-of-a-stalled-security-review.html">
 </head>
 <body>
-<div class="services" role="region" aria-label="Services">
-  <span class="eyebrow">Services</span>
-  <a href="index.html#price">Readiness report · $4,000</a>
-  <a href="mailto:contact@invictra.dev?subject=20%20minutes">Talk to the founder · free, 20 min</a>
-  <a href="index.html#cost">What a stalled review costs you</a>
-</div>
-<header class="bar">
-  <a class="mark" href="index.html">Invictra</a>
-  <nav aria-label="Main"><a href="index.html#problem">Why now</a><a href="index.html#cost">Cost</a><a href="index.html#offer">What you get</a><a href="index.html#how">How it works</a><a href="index.html#price">Price</a><a href="index.html#faq">Questions</a><a href="help.html">Help</a></nav>
-  <a class="btn small" href="mailto:contact@invictra.dev?subject=20%20minutes">Book 20 minutes</a>
-</header>
-<main>
-  <section class="hero">
-    <p class="eyebrow">Guide · Cost</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
+<nav aria-label="Main"><ul><li><a href="/#report">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/#guides">Guides</a></li><li><a href="/help.html">Help</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+<main id="main" class="wrap doc">
+  <section class="row">
+    <p class="kicker">Guide · Cost</p>
     <h1>What a stalled security review costs you</h1>
     <p class="lead">Every week a customer's review runs is a week the deal does not close. Put in your own numbers.</p>
   </section>
 
-  <section id="cost" class="flat">
-        <div class="facts">
-      <div><span class="big" data-fact>$4.44M</span><p>Global average cost of a data breach.</p></div>
-      <div><span class="big" data-fact>+$670K</span><p>Higher average breach cost where staff widely used AI tools nobody approved ("shadow AI").</p></div>
-      <div><span class="big">97%</span><p>Of organizations that reported a breach of their AI models or applications lacked proper AI access controls.</p></div>
-    </div>
-    <p class="source">Source: <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM, Cost of a Data Breach Report 2025</a>.</p>
-
-    <div class="calc" aria-labelledby="calc-h">
-      <h3 id="calc-h">Your cost of a stalled review</h3>
-      <p class="muted">The numbers below are an example. Replace them with yours; nothing leaves your browser.</p>
-      <div class="inputs">
-        <label>Average deal size, $ per year<input type="number" id="c-deal" value="120000" min="0" step="1000"></label>
-        <label>Deals that go through a security review, per year<input type="number" id="c-deals" value="6" min="0"></label>
-        <label>Weeks each review delays the deal<input type="number" id="c-weeks" value="8" min="0"></label>
-        <label>Deals lost in review, %<input type="number" id="c-lost" value="15" min="0" max="100"></label>
-      </div>
-      <div class="outputs" aria-live="polite">
-        <div><span class="big" id="c-delay">—</span><p>revenue pushed back each year by review delays</p></div>
-        <div><span class="big" id="c-loss">—</span><p>revenue lost in reviews each year</p></div>
-      </div>
-      <p class="muted">A readiness report costs $4,000 once. We do not promise a result: we prepare the answer reviewers ask for.</p>
-    </div>
+  <section id="cost" class="row">
+    <h2>Your numbers</h2>
+    <p>The figures below are an example. Replace them with yours; the sums run in your browser and nothing is sent anywhere.</p>
+    <form class="calc" aria-describedby="calc-out">
+      <p><label for="c-deal">Average deal size, $ per year</label><br><input type="number" id="c-deal" value="120000" min="0" step="1000"></p>
+      <p><label for="c-deals">Deals that go through a security review, per year</label><br><input type="number" id="c-deals" value="6" min="0"></p>
+      <p><label for="c-weeks">Weeks each review delays the deal</label><br><input type="number" id="c-weeks" value="8" min="0"></p>
+      <p><label for="c-lost">Deals lost in review, %</label><br><input type="number" id="c-lost" value="15" min="0" max="100"></p>
+    </form>
+    <p id="calc-out" aria-live="polite">Revenue pushed back each year by review delays: <b id="c-delay">needs JavaScript</b>. Revenue lost in reviews each year: <b id="c-loss">needs JavaScript</b>.</p>
+    <p class="note">Delay = deal size × deals × (1 − lost share) × weeks ÷ 52. Loss = deal size × deals × lost share. A readiness report costs $12,500, fixed. We do not promise a result.</p>
   </section>
-  <section class="split sources">
+  <section class="row">
+    <h2>What breaches involving AI cost</h2>
+    <p>IBM’s Cost of a Data Breach Report 2025 puts the global average cost of a breach at $4.44 million. Breaches at organizations where staff widely used AI tools nobody approved cost about $670,000 more on average. Of the organizations that reported a breach of their AI models or applications, 97% lacked proper AI access controls.</p>
+    <p class="note">These are IBM’s figures for breaches, not for stalled reviews.</p>
+  </section>
+  <section class="row">
     <h2>Sources</h2>
-    <ul><li><a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM: Cost of a Data Breach Report 2025</a></li></ul>
+    <ul class="plain"><li><a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">IBM: Cost of a Data Breach Report 2025</a></li></ul>
   </section>
-  <section class="close">
-    <h2>Facing a review like this?</h2>
-    <a class="btn" href="mailto:contact@invictra.dev?subject=20%20minutes">Book 20 minutes with the founder</a>
-  </section>
+  <section class="row"><h2>Facing a review like this?</h2><p><a href="mailto:contact@invictra.dev?subject=20%20minutes">Write to us</a> and book 20 minutes with the founder.</p></section>
 </main>
 
-<button class="guide-open" aria-controls="guide" aria-expanded="false">Ask Invictra</button>
-<section id="guide" class="guide" role="dialog" aria-label="Invictra guide" hidden>
-  <header><span><b>Invictra guide</b><small>Instant answers from this page. Sai reads every email himself.</small></span><button class="guide-x" aria-label="Close">×</button></header>
-  <div class="log" aria-live="polite"></div>
-  <div class="chips"></div>
-  <form class="ask"><label class="sr" for="q">Your question</label><input id="q" autocomplete="off" placeholder="Ask anything about your review"><button>Send</button></form>
-  <p class="note">Answers come from this page, not from AI. Anything else goes straight to Sai, the founder.</p>
-</section>
-
-<nav class="guides" aria-label="Guides"><a href="soc2-ai.html">SOC 2 and AI: the proposed 2027 changes</a><a href="aiuc-1.html">AIUC-1: the certification standard for AI agents</a><a href="eu-ai-act-high-risk.html">EU AI Act: the new date for high-risk AI</a><a href="cost-of-a-stalled-security-review.html">The cost of a stalled security review</a><a href="ai-security-review-questions.html">The questions customers ask about your AI</a></nav>
-<footer><span>Invictra</span><span>contact@invictra.dev</span><span>© 2026</span></footer>
-
-<script src="app.js?v=202612121700" defer></script>
+<footer><div class="wrap"><p>© 2026 Invictra · <a href="mailto:contact@invictra.dev">contact@invictra.dev</a></p>
+<ul><li><a href="https://invictra.dev/limits/">Limits</a></li><li><a href="https://invictra.dev/standard/">Evidence standard</a></li><li><a href="/help.html">Help</a></li></ul></div></footer>
+<script src="/calc.js" defer></script>
 </body>
 </html>
