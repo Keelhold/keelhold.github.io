@@ -39,14 +39,14 @@ const TOPICS = [
   { chip: 'What is a stall costing me?', keys: /loss|lose|lost|stall|delay|roi|worth|save/, say: 'Try the calculator with your own deal size and review delays.', go: '#cost' },
   { chip: 'Which deadlines matter?', keys: /deadline|law|regulat|eu|act|aicpa|2027/, say: 'The AICPA SOC 2 update and the EU AI Act both land in 2027. The counters show the days left.', go: '.clocks' },
   { chip: 'How do I start?', keys: /start|begin|onboard|prepare|ready|help|support|setup|set up/, say: 'Book a free 20-minute call, tell us about the review, agree a fixed scope, and get your report in about a week.', go: 'help.html' },
-  { chip: 'Talk to the founder', keys: /talk|call|human|person|founder|meet|demo|sai/, say: 'Sai answers every email personally. <a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>.' },
+  { chip: 'Talk to the founder', keys: /talk|call|human|person|founder|meet|demo|s\.v\./, say: 'S.V. answers every email personally. <a href="mailto:keelhold.partners@gmail.com?subject=20%20minutes">Book 20 minutes</a>.' },
 ];
 const box = $('guide'), log = box.querySelector('.log'), open = document.querySelector('.guide-open');
 function say(html, who = 'bot') { const p = document.createElement('p'); p.className = who; p[who === 'bot' ? 'innerHTML' : 'textContent'] = html; log.append(p); log.scrollTop = log.scrollHeight; }
 function answer(q) {
   const t = TOPICS.find(x => x.keys.test(q.toLowerCase()));
   if (t) { say(t.say + (t.go ? ` <a href="${t.go}">Show me</a>` : '')); return; }
-  say(`I will pass that to Sai. <a href="mailto:keelhold.partners@gmail.com?subject=${encodeURIComponent('Question from the website')}&body=${encodeURIComponent(q)}">Send it as an email</a>`);
+  say(`I will pass that to S.V. <a href="mailto:keelhold.partners@gmail.com?subject=${encodeURIComponent('Question from the website')}&body=${encodeURIComponent(q)}">Send it as an email</a>`);
 }
 const chips = box.querySelector('.chips');
 TOPICS.forEach((t, i) => {  // four questions first; the rest behind "More questions" so the chat stays readable
@@ -63,7 +63,7 @@ function nudge(why) {
   const n = document.querySelector('.nudge');
   if (!n || visit.nudged || !box.hidden) return;
   const text = why === 'calc' && visit.atRisk > 0
-    ? `Your numbers put ${usd(visit.atRisk)} a year at risk in reviews. Want 20 minutes with Sai about your next one?`
+    ? `Your numbers put ${usd(visit.atRisk)} a year at risk in reviews. Want 20 minutes with S.V. about your next one?`
     : visit.seen.has('price') ? 'Questions about your own review before you decide? Ask here.'
     : 'Facing a security review? Tell us which one and we will point you to what matters.';
   visit.nudged = true; n.textContent = text; n.hidden = false;
