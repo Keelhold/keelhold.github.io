@@ -46,7 +46,7 @@ function say(html, who = 'bot') { const p = document.createElement('p'); p.class
 function answer(q) {
   const t = TOPICS.find(x => x.keys.test(q.toLowerCase()));
   if (t) { say(t.say + (t.go ? ` <a href="${t.go}">Show me</a>` : '')); return; }
-  say(`I will pass that to S.V.. <a href="mailto:keelhold.partners@gmail.com?subject=${encodeURIComponent('Question from the website')}&body=${encodeURIComponent(q)}">Send it as an email</a>`);
+  say(`I will pass that to S.V. <a href="mailto:keelhold.partners@gmail.com?subject=${encodeURIComponent('Question from the website')}&body=${encodeURIComponent(q)}">Send it as an email</a>`);
 }
 const chips = box.querySelector('.chips');
 TOPICS.forEach((t, i) => {  // four questions first; the rest behind "More questions" so the chat stays readable
