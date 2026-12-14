@@ -1,0 +1,24 @@
+extends: existence
+message: "'%s' reads as generated marketing copy; say the specific thing instead."
+level: error
+ignorecase: true
+tokens:
+  - seamless(ly)?
+  - robust
+  - next-gen(eration)?
+  - unlock(s|ing)?
+  - elevate(s|d)?
+  - empower(s|ing)?
+  - leverag(e|es|ing)
+  - cutting-edge
+  - state-of-the-art
+  - best-in-class
+  - world-class
+  - game[- ]changer
+  - revolutioni[sz]e
+  - supercharge
+  - delve
+  - unparalleled
+  - effortless(ly)?
+  - in today's
+  - trusted by

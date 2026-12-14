@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -26,12 +26,12 @@
   <section id="cost" class="row">
     <h2>Your numbers</h2>
     <p>The figures below are an example. Replace them with yours; the sums run in your browser and nothing is sent anywhere.</p>
-    <form class="calc" aria-describedby="calc-out">
+    <div class="calc" role="group" aria-label="Your numbers" aria-describedby="calc-out">
       <p><label for="c-deal">Average deal size, $ per year</label><br><input type="number" id="c-deal" value="120000" min="0" step="1000"></p>
       <p><label for="c-deals">Deals that go through a security review, per year</label><br><input type="number" id="c-deals" value="6" min="0"></p>
       <p><label for="c-weeks">Weeks each review delays the deal</label><br><input type="number" id="c-weeks" value="8" min="0"></p>
       <p><label for="c-lost">Deals lost in review, %</label><br><input type="number" id="c-lost" value="15" min="0" max="100"></p>
-    </form>
+    </div>
     <p id="calc-out" aria-live="polite">Revenue pushed back each year by review delays: <b id="c-delay">needs JavaScript</b>. Revenue lost in reviews each year: <b id="c-loss">needs JavaScript</b>.</p>
     <p class="note">Delay = deal size × deals × (1 − lost share) × weeks ÷ 52. Loss = deal size × deals × lost share. A readiness report costs $12,500, fixed. We do not promise a result.</p>
   </section>

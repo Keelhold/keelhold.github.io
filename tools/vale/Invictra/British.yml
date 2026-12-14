@@ -1,0 +1,11 @@
+extends: existence
+message: "American spelling: '%s'."
+level: error
+ignorecase: true
+tokens:
+  - organis(e|es|ed|ing|ation|ations)
+  - licence
+  - colour
+  - behaviour
+  - analys(e|ed|ing)
+  - catalogue
