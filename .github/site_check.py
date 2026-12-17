@@ -4,7 +4,7 @@ Fails when a page:
   - links to a local file that does not exist, or to a page on its own domain that it does not publish
     (the domain comes from CNAME, or from a <name>.github.io repo name);
   - has no Content-Security-Policy meta tag;
-  - carries a long dash, or an arrow that phones draw as an emoji (add U+FE0E after it);
+  - carries a long dash, an en dash outside a number or date range ("2–4" and "Jan–Mar" pass), or an arrow that phones draw as an emoji (add U+FE0E after it);
   - loads a script or stylesheet whose integrity hash no longer matches the file;
   - has an inline script whose hash is missing from the page's CSP;
   - no longer matches page-fingerprint.json, when the site publishes one.
@@ -13,6 +13,17 @@ import base64, hashlib, html as htmllib, json, os, re, sys, urllib.parse
 
 ROOT = os.path.realpath(os.getcwd())
 ARROWS = "\u2197\u2198\u2196\u2199\u2194\u2195\u25b6\u2713\u2714\u26a0"   # drawn as emoji tiles on phones
+MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
+
+
+def stray_en_dash(line):
+    """True when an en dash is not inside a number or date range, the only place the house style allows it."""
+    line = re.sub(r"&ndash;|&#8211;|&#x2013;", "\u2013", line, flags=re.I)
+    side = r"(?:\d|" + MONTH + r")"
+    return any(not (re.search(side + r"$", line[:m.start()]) and re.match(side, line[m.end():]))
+               for m in re.finditer("\u2013", line))
+
+
 DATA_SCRIPTS = ("application/ld+json", "application/json", "importmap", "text/plain")
 problems = []
 
@@ -79,6 +90,8 @@ def check(path):
         for ch in ARROWS:
             if re.search(re.escape(ch) + "(?!\ufe0e)", line):
                 bad(f"emoji-prone symbol U+{ord(ch):04X} on line {n}")
+        if stray_en_dash(line):
+            bad(f"en dash outside a number or date range on line {n}")
     code_free = re.sub(r"<pre\b.*?</pre>", "", live, flags=re.S)   # samples in <pre> are for the reader to copy
     urls = [u for _, u in re.findall(r'(?<![\w-])(?:href|src)=(["\'])([^"\'#][^"\']*)\1', code_free)]
     urls += [part.split()[0] for _, s in re.findall(r'(?<![\w-])srcset=(["\'])([^"\']+)\1', code_free)
