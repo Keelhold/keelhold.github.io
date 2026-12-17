@@ -37,7 +37,7 @@ const TOPICS = [
   { chip: 'Is this an audit?', keys: /audit|certif|soc|iso|aiuc/, say: 'No. It is preparation for any auditor or customer review. Invictra does not audit, so it can help you get ready.', go: '#faq' },
   { chip: 'Do you need access?', keys: /access|production|data|secure|safe|privacy/, say: 'No standing access. We work from read-only views your team provides, and you decide what we see.', go: '#faq' },
   { chip: 'What is a stall costing me?', keys: /loss|lose|lost|stall|delay|roi|worth|save/, say: 'Try the calculator with your own deal size and review delays.', go: '#cost' },
-  { chip: 'Which deadlines matter?', keys: /deadline|law|regulat|eu|act|aicpa|2027/, say: 'The AICPA SOC 2 update and the EU AI Act both land in 2027. The counters show the days left.', go: '.clocks' },
+  { chip: 'Which deadlines matter?', keys: /deadline|law|regulat|eu|act|aicpa|2027/, say: 'The AICPA SOC 2 update takes effect at the end of 2027. The EU AI Act high-risk rules start on 2 December 2027, and on 2 August 2028 for AI built into products. The counters show the days left.', go: '.clocks' },
   { chip: 'How do I start?', keys: /start|begin|onboard|prepare|ready|help|support|setup|set up/, say: 'Book a free 20-minute call, tell us about the review, agree a fixed scope, and get your report in about a week.', go: 'help.html' },
   { chip: 'Talk to a person', keys: /talk|call|human|person|founder|meet|demo/, say: 'A person at the Evidence Office answers every email. <a href="mailto:contact@invictra.dev?subject=20%20minutes">Book 20 minutes</a>.' },
 ];

@@ -1,7 +1,7 @@
 /* Keelhold site: ink, paper and one deep blue. Type does the work; no glow, no illustrations. */
 :root {
   --ink: #0d0f12; --ink-2: #15181d; --paper: #f1eee8; --muted: #9aa1aa; --line: #262a31;
-  --blue: #3d6bff; --serif: "Instrument Serif", Georgia, serif; --sans: "Geist", system-ui, sans-serif;
+  --blue: #5580ff; --serif: "Instrument Serif", Georgia, serif; --sans: "Geist", system-ui, sans-serif;
   --mono: "Geist Mono", Consolas, monospace; color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -29,7 +29,7 @@ h3 { font-weight: 500; font-size: 19px; margin: 18px 0 8px; }
 
 .btn { display: inline-block; text-decoration: none; font-weight: 500; font-size: 15px; padding: 15px 24px;
   background: var(--paper); color: var(--ink); border: 1px solid var(--paper); transition: background .2s, color .2s; }
-.btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn:hover { background: var(--blue); border-color: var(--blue); color: var(--ink); }
 .btn.ghost { background: transparent; color: var(--paper); border-color: #3a3f47; }
 .btn.small { padding: 9px 16px; font-size: 14px; }
 
@@ -91,7 +91,7 @@ footer { display: flex; gap: 28px; justify-content: center; padding: 40px 32px 5
 .facts p, .outputs p { color: var(--muted); margin-top: 10px; font-size: 15px; max-width: 32ch; }
 .source, .muted { color: var(--muted); font-size: 14px; } .source { margin-top: 28px; }
 .calc { margin-top: 72px; padding: 40px; border: 1px solid var(--line); background: var(--ink-2); }
-.calc h3 { font: 400 32px var(--serif); margin: 0 0 6px; }
+.calc h3, .calc h2 { font: 400 32px var(--serif); margin: 0 0 6px; }
 .inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
 .inputs label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
 .inputs input { font: 400 22px var(--mono); color: var(--paper); background: var(--ink); border: 1px solid #3a3f47; padding: 10px 12px; width: 100%; }
@@ -100,7 +100,7 @@ footer { display: flex; gap: 28px; justify-content: center; padding: 40px 32px 5
 /* guide */
 .guide-open { position: fixed; right: 24px; bottom: 24px; z-index: 20; font: 500 15px var(--sans); padding: 14px 20px;
   background: var(--paper); color: var(--ink); border: 0; cursor: pointer; box-shadow: 0 10px 40px #0008; }
-.guide-open:hover { background: var(--blue); color: #fff; }
+.guide-open:hover { background: var(--blue); color: var(--ink); }
 .guide { position: fixed; right: 24px; bottom: 24px; z-index: 21; width: min(400px, calc(100vw - 32px)); height: min(560px, calc(100vh - 48px));
   display: flex; flex-direction: column; background: var(--ink-2); border: 1px solid #3a3f47; box-shadow: 0 20px 60px #000a; }
 .guide[hidden] { display: none; }
