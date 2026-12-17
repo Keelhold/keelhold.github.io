@@ -19,7 +19,7 @@ function calc() {
   visit.atRisk = deal * deals * (1 - lost) * Math.min(weeks, 52) / 52 + deal * deals * lost;
   const per = $('per-dollar');
   if (per) per.innerHTML = visit.atRisk > 0
-    ? `Against ${visit.touched ? 'your' : 'the example'} numbers, each $1 of the report sits against <b>$${Math.round(visit.atRisk / 4000).toLocaleString('en-US')}</b> of revenue at risk a year.`
+    ? `Against ${visit.touched ? 'your' : 'the example'} numbers, each $1 of the report sits against <b>$${Math.round(visit.atRisk / 12500).toLocaleString('en-US')}</b> of revenue at risk a year.`
     : '';
 }
 if ($('c-deal')) {  // the calculator is on the home page only
@@ -33,7 +33,7 @@ if ($('c-deal')) {  // the calculator is on the home page only
 const TOPICS = [
   { chip: 'What do I get?', keys: /what (do|will|would) (i|we) get|deliver|include|output|what.*report/, say: 'A clear picture of your AI and what it can reach, the gaps a reviewer will find, and evidence they can check on their own.', go: '#offer' },
   { chip: 'How long does it take?', keys: /long|time|week|days|fast|when/, say: 'About a week: a call on day 1, mapping on days 2–5, the report on day 6 and a walkthrough on day 7.', go: '#how' },
-  { chip: 'What does it cost?', keys: /cost|price|\$|pay|budget|expensive|how much|fee|charge/, say: '$4,000, fixed. No subscription, and you keep everything.', go: '#price' },
+  { chip: 'What does it cost?', keys: /cost|price|\$|pay|budget|expensive|how much|fee|charge/, say: '$12,500, fixed. No subscription, and you keep everything.', go: '#price' },
   { chip: 'Is this an audit?', keys: /audit|certif|soc|iso|aiuc/, say: 'No. It is preparation for any auditor or customer review. Invictra does not audit, so it can help you get ready.', go: '#faq' },
   { chip: 'Do you need access?', keys: /access|production|data|secure|safe|privacy/, say: 'No standing access. We work from read-only views your team provides, and you decide what we see.', go: '#faq' },
   { chip: 'What is a stall costing me?', keys: /loss|lose|lost|stall|delay|roi|worth|save/, say: 'Try the calculator with your own deal size and review delays.', go: '#cost' },
