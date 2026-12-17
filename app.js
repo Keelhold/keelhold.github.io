@@ -18,7 +18,7 @@ function calc() {
   $('c-loss').textContent = usd(deal * deals * lost);
   visit.atRisk = deal * deals * (1 - lost) * Math.min(weeks, 52) / 52 + deal * deals * lost;
   const per = $('per-dollar');
-  if (per) per.innerHTML = visit.atRisk > 0
+  if (per) per.innerHTML = visit.atRisk >= 12500
     ? `Against ${visit.touched ? 'your' : 'the example'} numbers, each $1 of the report sits against <b>$${Math.round(visit.atRisk / 12500).toLocaleString('en-US')}</b> of revenue at risk a year.`
     : '';
 }
