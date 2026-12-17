@@ -1,6 +1,6 @@
 # Invictra
 
-> Invictra prepares AI companies for their customers' security reviews: a fixed-price readiness report ($4,000, about a week) showing what the company's AI can reach, who approved it, and what it did, with the gaps and what closes each one. Founder: S.V. Contact: contact@invictra.dev.
+> Invictra prepares AI companies for their customers' security reviews: a fixed-price readiness report ($4,000, about a week) showing what the company's AI can reach, who approved it, and what it did, with the gaps and what closes each one. Contact: The Evidence Office, Invictra, contact@invictra.dev.
 
 ## Pages
 
