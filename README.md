@@ -1,4 +1,5 @@
 # keelhold.github.io
 
-Invictra's website. Plain HTML and CSS (`index.html`, `site.css`), fonts from Google Fonts (Instrument Serif, Geist).
-The day counters count down to real deadlines in the visitor's own time zone; update the dates in `data-until`.
+This address now sends every page to https://invictra.dev/, where Invictra's site lives. Each old guide goes to
+its own page under https://invictra.dev/guides/, and help.html goes to the Write to us section (D-0057).
+Each page is a short redirect (a refresh, a canonical link and a noindex), so search engines move to the new address.
